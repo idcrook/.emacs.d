@@ -1,4 +1,4 @@
-;;; base-extensions.el --- Install and configure third-party packages
+;;; base-extensions.el --- Install and configure third-party packages -*- lexical-binding: t -*-
 ;;
 ;;; Commentary:
 
@@ -273,7 +273,7 @@
   :init
   (add-hook 'prog-mode-hook (editorconfig-mode 1))
   (add-hook 'text-mode-hook (editorconfig-mode 1))
-  (add-hook 'editorconfig-hack-properties-functions
+  (add-hook 'editorconfig-after-apply-functions
             #'(lambda (props)
                 (when (derived-mode-p 'makefile-mode)
                   (puthash 'indent_style "tab" props))))
@@ -288,6 +288,16 @@
     (use-package editorconfig-domain-specific
       :init
       (add-hook 'editorconfig-custom-hooks 'editorconfig-domain-specific))))
+
+;;; https://github.com/purcell/envrc
+;; hooks in direnv's .envrc
+(use-package envrc
+  :hook (after-init . envrc-global-mode))
+
+;; ; optional keybindings
+;; (with-eval-after-load 'envrc
+;;   (define-key envrc-mode-map (kbd "C-c e") 'envrc-command-map))
+
 
 ;; ;;; firefox: https://addons.mozilla.org/en-US/firefox/addon/edit-with-emacs1/
 ;; ;;; chrome: https://chrome.google.com/webstore/detail/edit-with-emacs/ljobjlafonikaiipfkggjbhkghgicgoh
@@ -1013,3 +1023,7 @@ This function is intended for use with `ivy-ignore-buffers'."
 (provide 'base-extensions)
 
 ;;; base-extensions.el ends here
+
+;; Local Variables:
+;; byte-compile-warnings: (not free-vars unresolved)
+;; End:
