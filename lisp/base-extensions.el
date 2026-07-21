@@ -524,7 +524,6 @@ This function is intended for use with `ivy-ignore-buffers'."
 (use-package find-file-in-project)
 
 ;;; https://github.com/paradoxxxzero/jinja2-mode/
-;; FIXED: bug with severe effects ;; https://github.com/paradoxxxzero/jinja2-mode/issues/18
 (use-package jinja2-mode)
 
 ;;; http://immerrr.github.io/lua-mode/
@@ -1003,6 +1002,11 @@ This function is intended for use with `ivy-ignore-buffers'."
 
 ;; yasnippet org-mode conflict
 ;;; https://orgmode.org/manual/Conflicts.html#Conflicts
+
+;; (add-hook 'org-mode-hook
+;;           (lambda ()
+;;             (setq-local yas/trigger-key [tab])
+;;             (define-key yas/keymap [tab] 'yas/next-field-or-maybe-expand)))
 
 ;; (defun yas/org-very-safe-expand ()
 ;;   (let ((yas/fallback-behavior 'return-nil)) (yas/expand)))
