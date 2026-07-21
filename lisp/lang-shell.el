@@ -139,6 +139,17 @@
     (exec-path-from-shell-initialize))
   )
 
+;;; https://github.com/akermu/emacs-libvterm
+;;----------------------------------------------------------------------------
+;; brew install cmake libtool libvterm
+;; sudo apt install libvterm-dev cmake libtool-bin
+;;----------------------------------------------------------------------------
+(use-package vterm
+  :config
+  (define-key vterm-mode-map (kbd "C-q") #'vterm-send-next-key)
+  )
+
+
 
 (provide 'lang-shell)
 
