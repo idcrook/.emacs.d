@@ -992,32 +992,33 @@ This function is intended for use with `ivy-ignore-buffers'."
 ;;; https://github.com/joaotavora/yasnippet
 (use-package yasnippet
   :diminish yas-minor-mode
+  :hook ((text-mode prog-mode conf-mode) . yas-minor-mode-on)
+  ;; :init
+  ;; ;; Define a custom directory for your own personal snippets
+  ;; (setq yas-snippet-dirs '("~/.emacs.d/snippets"
+  ;;                          yasnippet-snippets-dir))
   :config
+  ;; Enable Yasnippet globally so it's ready everywhere
   (yas-global-mode 1))
 
 ;; yasnippet org-mode conflict
 ;;; https://orgmode.org/manual/Conflicts.html#Conflicts
 
-(defun yas/org-very-safe-expand ()
-  (let ((yas/fallback-behavior 'return-nil)) (yas/expand)))
+;; (defun yas/org-very-safe-expand ()
+;;   (let ((yas/fallback-behavior 'return-nil)) (yas/expand)))
 
-(add-hook 'org-mode-hook
-          (lambda ()
-            (make-variable-buffer-local 'yas/trigger-key)
-            (setq yas/trigger-key [tab])
-            (add-to-list 'org-tab-first-hook 'yas/org-very-safe-expand)
-            (define-key yas/keymap [tab] 'yas/next-field)))
+
+;; (add-hook 'org-mode-hook
+;;           (lambda ()
+;;             (make-variable-buffer-local 'yas/trigger-key)
+;;             (setq yas/trigger-key [tab])
+;;             (add-to-list 'org-tab-first-hook 'yas/org-very-safe-expand)
+;;             (define-key yas/keymap [tab] 'yas/next-field)))
 
 ;;; https://github.com/AndreaCrotti/yasnippet-snippets
 (use-package yasnippet-snippets
   :after (yasnippet)
   )
-
-;; ;;; https://github.com/sei40kr/gitignore-snippets
-;; (use-package gitignore-snippets
-;;   :after (yasnippet)
-;;   :config
-;;   (gitignore-snippets-init))
 
 
 (provide 'base-extensions)
