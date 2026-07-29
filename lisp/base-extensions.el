@@ -611,7 +611,7 @@ This function is intended for use with `ivy-ignore-buffers'."
   (setq markdown-command "marked --gfm --breaks --tables")
   (setq markdown-gfm-use-electric-backquote nil)
   ;; FIXME: broken under platforms other than macOS
-  (setq markdown-open-command "~/bin/macos/marked2"))
+  (setq markdown-open-command "~/bin/macos/marked"))
 
 ;;; https://github.com/ancane/markdown-preview-mode
 ;; uses markdown-command from markdown-mode
