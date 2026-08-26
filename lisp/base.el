@@ -1,4 +1,4 @@
-;;; base.el --- most of built-in emacs config here
+;;; base.el --- most of built-in emacs config here  -*- lexical-binding: t; -*-
 ;;
 ;;; Commentary:
 ;;

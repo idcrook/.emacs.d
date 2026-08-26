@@ -48,8 +48,6 @@
 ;;     M-x straight-pull-package   melpa
 ;;     M-x straight-use-package    PACKAGE-NAME
 
-;; set load path
-(add-to-list 'load-path (concat user-emacs-directory "lisp"))
 
 ;;; https://andrewjamesjohnson.com/suppressing-ad-handle-definition-warnings-in-emacs/
 ;; ;; ad-handle-definition: ‘align-regexp’ got redefined
@@ -65,31 +63,40 @@
   )
 
 
+;;; https://github.com/josteink/csharp-mode
+;; Emacs 29 includes csharp-mode
+(if (version< "31.0.50" emacs-version)
+    (progn
+      (setq user-lisp-directory  (concat user-emacs-directory "lisp"))
+      (prepare-user-lisp))
+  ;; set load path
+  (progn
+    (add-to-list 'load-path (concat user-emacs-directory "lisp"))
+    (require 'base)                ;; basic setup
+    (require 'base-theme)          ;; pick themes
+    (require 'base-functions)      ;; utility functions
+    (require 'base-platforms)      ;; handle macOS, Linux, etc.
+    (require 'base-extensions)     ;; bulk of config not found below
+    (require 'base-global-keys)    ;; add bindings for functions
 
-(require 'base)                ;; basic setup
-(require 'base-theme)          ;; pick themes
-(require 'base-functions)      ;; utility functions
-(require 'base-platforms)      ;; handle macOS, Linux, etc.
-(require 'base-extensions)     ;; bulk of config not found below
-(require 'base-global-keys)    ;; add bindings for functions
+    (require 'base-lsp)            ;; Language Server Protocol
+    (require 'lang-shell)          ;; shell-related (zsh, eshell, bash, etc)
+    (require 'lang-python)
+    (require 'lang-perl)
+    (require 'lang-ruby)
+    (require 'lang-go)
+    (require 'lang-elixir)
+    (require 'lang-apple)
+    (require 'lang-cpp)
+    (require 'lang-rust)
+    (require 'lang-javascript)
+    (require 'lang-lisp)
+    (require 'lang-web)
+    (require 'lang-hardware)
+    (require 'lang-other)
 
-(require 'base-lsp)            ;; Language Server Protocol
-(require 'lang-shell)          ;; shell-related (zsh, eshell, bash, etc)
-(require 'lang-python)
-(require 'lang-perl)
-(require 'lang-ruby)
-(require 'lang-go)
-(require 'lang-elixir)
-(require 'lang-apple)
-(require 'lang-cpp)
-(require 'lang-rust)
-(require 'lang-javascript)
-(require 'lang-lisp)
-(require 'lang-web)
-(require 'lang-hardware)
-(require 'lang-other)
-
-(require 'base-finally)  ;; any final cleanup
+    (require 'base-finally)  ;; any final cleanup
+    ))
 
 (provide 'init)
 
