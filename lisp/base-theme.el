@@ -1,4 +1,4 @@
-;;; base-theme.el --- Themes for graphical and terminal sessions
+;;; base-theme.el --- Themes for graphical and terminal sessions  -*- lexical-binding: t; -*-
 ;;
 ;;; Commentary:
 

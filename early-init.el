@@ -1,4 +1,4 @@
-;;; early-init.el --- Emacs 27+ pre-initialisation config
+;;; early-init.el --- Emacs 27+ pre-initialisation config  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
@@ -9,6 +9,13 @@
 ;;; Code:
 
 (setq package-enable-at-startup nil)
+
+;(if (version< "31.0.50" emacs-version)
+;     (setq user-lisp-directory  (concat user-emacs-directory "lisp")))
+
+;(setq user-lisp-directory  (concat user-emacs-directory "lisp"))
+
+;(setq user-lisp-auto-scrape nil)
 
 ;; ;; the following is for previous versions of emacs; the early-init.el file
 ;; ;; is not even loaded in versions before 27 however, and package-initialize

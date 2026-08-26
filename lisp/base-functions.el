@@ -1,4 +1,4 @@
-;;; base-functions.el --- mostly standalone utility functions
+;;; base-functions.el --- mostly standalone utility functions  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 

@@ -1,4 +1,4 @@
-;;; lang-lisp.el --- Common Lisp
+;;; lang-lisp.el --- Common Lisp  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 

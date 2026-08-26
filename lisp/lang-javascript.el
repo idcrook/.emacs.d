@@ -1,4 +1,4 @@
-;;; lang-javascript.el --- Javascriptish language integration
+;;; lang-javascript.el --- Javascriptish language integration  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 

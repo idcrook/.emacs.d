@@ -1,4 +1,4 @@
-;;; base-platforms.el --- platform configs
+;;; base-platforms.el --- platform configs  -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Contains my platform configs
 
@@ -7,7 +7,8 @@
 
 ;; use straight.el for https://github.com/idcrook/sysinfo
 (use-package sysinfo
-  :straight (:type git :host github :repo "idcrook/sysinfo"))
+  :straight (:type git :host github :repo "idcrook/sysinfo")
+  )
 
 (defconst platform-windows-p
     (eq sysinfo-os-family 'Windows)

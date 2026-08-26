@@ -221,6 +221,7 @@
 (use-package dired-filter)
 ;; (use-package dired-avfs)
 ;; (use-package dired-open)
+
 (use-package dired-rainbow
   :config
   (progn
@@ -245,6 +246,7 @@
     (dired-rainbow-define vc "#0074d9" ("git" "gitignore" "gitattributes" "gitmodules"))
     (dired-rainbow-define-chmod executable-unix "#38c172" "-.*x.*")
     ))
+
 ;; (use-package dired-subtree)
 ;; (use-package dired-ranger)
 ;; (use-package dired-narrow)
@@ -357,19 +359,30 @@
   ;; :diminish git-gutter-mode "gg"
   :diminish git-gutter-mode
   ;; suggested bindings : https://github.com/syohex/emacs-git-gutter#sample-configuration
+  :init
+  (when (version<= "26.0.50" emacs-version) ;; Emacs 26.1 added this (replaces linum-mode)
+  ;;; https://github.com/syohex/emacs-git-gutter/issues/156#issuecomment-394196916
+    (global-display-line-numbers-mode 1)
+    (setq display-line-numbers "%4d \u2502 ")
+    ;;(setq display-line-numbers "%4d: ")
+  ;;; https://github.com/syohex/emacs-git-gutter/issues/156#issuecomment-395275471
+    ;; enable after global-display-line-numbers-mode
+    (global-git-gutter-mode +1))
+    ;; (eval-after-load 'git-gutter
+    ;;   (global-git-gutter-mode +1)))
   :bind
   (("C-x C-g" . git-gutter)
    ("C-x v =" . git-gutter:popup-hunk)))
 
-(when (version<= "26.0.50" emacs-version) ;; Emacs 26.1 added this (replaces linum-mode)
-  ;;; https://github.com/syohex/emacs-git-gutter/issues/156#issuecomment-394196916
-  (global-display-line-numbers-mode 1)
-  (setq display-line-numbers "%4d \u2502 ")
-  ;;(setq display-line-numbers "%4d: ")
-  ;;; https://github.com/syohex/emacs-git-gutter/issues/156#issuecomment-395275471
-  ;; enable after global-display-line-numbers-mode
-  (eval-after-load 'git-gutter
-    (global-git-gutter-mode +1)))
+;; (when (version<= "26.0.50" emacs-version) ;; Emacs 26.1 added this (replaces linum-mode)
+;;   ;;; https://github.com/syohex/emacs-git-gutter/issues/156#issuecomment-394196916
+;;   (global-display-line-numbers-mode 1)
+;;   (setq display-line-numbers "%4d \u2502 ")
+;;   ;;(setq display-line-numbers "%4d: ")
+;;   ;;; https://github.com/syohex/emacs-git-gutter/issues/156#issuecomment-395275471
+;;   ;; enable after global-display-line-numbers-mode
+;;   (eval-after-load 'git-gutter
+;;     (global-git-gutter-mode +1)))
 
 ;;; https://github.com/magit/git-modes
 ;; modes for gitconfig gitignore gitattributes

@@ -1,4 +1,4 @@
-;;; package --- python configs
+;;; package --- python configs  -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; Contains my python configs
 

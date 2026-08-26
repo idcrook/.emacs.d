@@ -1,4 +1,4 @@
-;;; lang-cpp.el --- C++ and C language dialects integration
+;;; lang-cpp.el --- C++ and C language dialects integration  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
@@ -83,7 +83,7 @@
 
 (add-hook 'c-mode-hook 'irony-mode)
 (add-hook 'objc-mode-hook 'irony-mode)
-(push 'cuda-mode irony-supported-major-modes)
+;(push 'cuda-mode irony-supported-major-modes)
 
 (add-hook 'irony-mode-hook
           (lambda ()

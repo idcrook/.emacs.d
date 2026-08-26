@@ -1,4 +1,4 @@
-;;; lang-apple.el --- Apple platforms and languages integration
+;;; lang-apple.el --- Apple platforms and languages integration  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 

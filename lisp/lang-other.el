@@ -13,7 +13,6 @@
 ;;     ;;;;; Warning (emacs): csharp-mode is part of Emacs as of Emacs 29 - please delete this package.
 ;;     (use-package csharp-mode))
 
-
 (provide 'lang-other)
 
 ;;; lang-other.el ends here

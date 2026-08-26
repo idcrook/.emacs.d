@@ -1,4 +1,4 @@
-;;; lang-go.el --- golang integration
+;;; lang-go.el --- golang integration  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 

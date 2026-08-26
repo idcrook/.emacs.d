@@ -1,4 +1,4 @@
-;;; lang-elixir.el --- elixir integration
+;;; lang-elixir.el --- elixir integration  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 

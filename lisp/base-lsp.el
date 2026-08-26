@@ -1,4 +1,4 @@
-;;; base-lsp.el --- Language Server Protocol integration
+;;; base-lsp.el --- Language Server Protocol integration  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 

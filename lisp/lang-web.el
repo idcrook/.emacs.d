@@ -1,4 +1,4 @@
-;;; lang-web.el --- Other web-related language integration
+;;; lang-web.el --- Other web-related language integration  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 

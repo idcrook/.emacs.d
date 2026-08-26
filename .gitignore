@@ -16,3 +16,4 @@ custom.el
 .lsp-session-*
 /url/
 session.*
+tramp

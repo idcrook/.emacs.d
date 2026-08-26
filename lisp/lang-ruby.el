@@ -1,4 +1,4 @@
-;;; lang-ruby.el --- ruby integration
+;;; lang-ruby.el --- ruby integration  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 

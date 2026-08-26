@@ -1,4 +1,4 @@
-;;; lang-shell.el --- Shell script (sh, BASH, zsh)
+;;; lang-shell.el --- Shell script (sh, BASH, zsh)  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
@@ -110,12 +110,6 @@
   :after company
   :init
   (add-to-list 'company-backends '(company-shell company-shell-env)))
-
-;;----------------------------------------------------------------------------
-;; csh support - installed manually/locally into site-lisp/csh-mode.el
-;;----------------------------------------------------------------------------
-;;; https://opensource.apple.com/source/tcsh/tcsh-27.1/tcsh/csh-mode.el
-(require 'csh-mode)
 
 ;;; https://github.com/purcell/exec-path-from-shell
 (use-package exec-path-from-shell

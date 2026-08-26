@@ -1,4 +1,4 @@
-;;; base-global-keys.el --- Add your keys here
+;;; base-global-keys.el --- Add your keys here  -*- lexical-binding: t; -*-
 ;;
 ;;; Commentary:
 

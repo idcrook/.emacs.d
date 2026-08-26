@@ -7,7 +7,7 @@
 ;;; Code:
 
 ;; See ~/.emacs.d/site-lisp/README.md
-(defconst dpc/site-lisp-dir (concat user-emacs-directory "site-lisp/")
+(defconst dpc/site-lisp-dir (concat user-emacs-directory "lisp/standalone")
   "Local directory with hand-maintain libraries.")
 
 ;; explicitly list subdirectories to include in load path
@@ -15,6 +15,14 @@
   (normal-top-level-add-to-load-path '("csh-mode")))
 ;; Adds all its subdirs to load-path
 ;; (normal-top-level-add-subdirs-to-load-path))
+
+;;----------------------------------------------------------------------------
+;; csh support - installed manually/locally into site-lisp/csh-mode.el
+;;----------------------------------------------------------------------------
+;;; https://opensource.apple.com/source/tcsh/tcsh-27.1/tcsh/csh-mode.el
+(require 'csh-mode)
+
+
 
 (defconst dpc/private-dir (expand-file-name "private" user-emacs-directory)
   "Set aside per-user Emacs directory.")

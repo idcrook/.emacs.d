@@ -1,4 +1,4 @@
-;;; lang-rust.el --- rust integration
+;;; lang-rust.el --- rust integration  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 

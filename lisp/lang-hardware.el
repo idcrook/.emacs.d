@@ -1,4 +1,4 @@
-;;; lang-hardware.el --- Hardware design support, such as verilog
+;;; lang-hardware.el --- Hardware design support, such as verilog  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 

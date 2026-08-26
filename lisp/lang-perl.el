@@ -1,4 +1,4 @@
-;;; lang-perl.el --- perl integration
+;;; lang-perl.el --- perl integration  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
