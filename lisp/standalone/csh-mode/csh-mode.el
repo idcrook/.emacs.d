@@ -1,4 +1,4 @@
-;; csh-mode.el --- csh (and tcsh) script editing mode for Emacs.
+;; csh-mode.el --- csh (and tcsh) script editing mode for Emacs.  -*- lexical-binding: t; -*-
 ;;
 ;; Version:    1.2
 ;; Date:       April 2, 1999
@@ -6,7 +6,7 @@
 ;;
 ;; Description:
 ;;   csh and tcsh script editing mode for Emacs.
-;; 
+;;
 ;; Installation:
 ;;   Put csh-mode.el in some directory in your load-path and load it.
 ;;
@@ -15,7 +15,9 @@
 ;;   control and control structure construct matching in much the same
 ;;   fashion as other programming language modes. Invoke describe-mode
 ;;   for more information.
-;; 
+;;
+;;; Commentary
+;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
 ;; Author key:
@@ -31,7 +33,7 @@
 ;;  2 Apr 99  DH  1.2: Noticed an out-of-date comment referencing .bashrc etc.
 ;; 11 Dec 96  DH  1.1: ksh-mode just indented continuation lines by 1 space.
 ;;                csh-mode looks at the first line and indents properly to line
-;;                up under the open-paren, quote, or command.  
+;;                up under the open-paren, quote, or command.
 ;; 11 Dec 96  DH  Added fontification for history substitutions.
 ;; 10 Dec 96  DH  Added indentation and fontification for labels.  Added
 ;;                fontification for variables and backquoted strings.
@@ -49,7 +51,7 @@
 (defconst csh-mode-version "1.2"
   "*Version number of this version of csh-mode")
 
-(defvar csh-mode-hook 
+(defvar csh-mode-hook
   '(lambda ()
      (auto-fill-mode 1))
   "Hook to run each time csh-mode is entered.")
@@ -69,7 +71,7 @@
 (defvar csh-completion-type-misc 0)
 (defvar csh-completion-regexp-var "\\([A-Za-z_0-9]+\\)=")
 (defvar csh-completion-type-var 1)
-(defvar csh-completion-match-var 1) 
+(defvar csh-completion-match-var 1)
 (defvar csh-completion-regexp-var2 "\\$\\({\\|{#\\)?\\([A-Za-z_0-9]+\\)[#%:}]?")
 (defvar csh-completion-match-var2 2)
 (defvar csh-completion-regexp-function
@@ -104,7 +106,7 @@ insert a tab.")
 
 ;;
 ;; ----------------------------------------> Constants containing syntax regexps
-;; 
+;;
 (defconst csh-case-default-re
   "^\\s *\\(case\\|default\\)\\b"
   "Regexp used to locate grouping keywords case and default" )
@@ -150,7 +152,7 @@ insert a tab.")
 ;;
 ;; ----------------------------------------> Variables controlling fontification
 ;;
-(defvar csh-keywords '("@" "alias" "bg" "break" "breaksw" "case" "cd" "chdir" 
+(defvar csh-keywords '("@" "alias" "bg" "break" "breaksw" "case" "cd" "chdir"
 		       "continue" "default" "dirs" "echo" "else" "end" "endif"
 		       "endsw" "eval" "exec" "exit" "fg" "foreach" "glob" "goto"
 		       "hashstat" "history" "if" "jobs" "kill" "limit" "login"
@@ -174,15 +176,15 @@ insert a tab.")
 
    ;; Label definitions (1 means first parenthesized exp in regexp).
    '("^\\s *\\([^!#$\n ]+\\):" 1 font-lock-function-name-face)
-  
+
    ;; Label references.
    '("\\b\\(goto\\|onintr\\)\\b\\s +\\([^!#$ \n\t]+\\)"
      2 font-lock-function-name-face)
-  
+
    ;; Variable settings.
    '("\\(@\\|set\\|setenv\\)\\s +\\([0-9A-Za-z_]+\\b\\)"
      2 font-lock-variable-name-face)
-   
+
    ;; Variable references not inside of strings.
    '("\\$[][0-9A-Za-z_#:?]+" 0 font-lock-variable-name-face)
 
@@ -203,7 +205,7 @@ insert a tab.")
 		 "\\$[][0-9A-Za-z_#:?]+.*\\$[][0-9A-Za-z_#:?]+.*\"")
 	 (list 1 font-lock-variable-name-face t))                         ; 3
    ;;
-   ;;        History substitutions.  
+   ;;        History substitutions.
    '("^![^~= \n\t]+" 0 font-lock-reference-face t)                      ; BOL
    '("^[^#\n]*[^#\\\n]\\(![^~= \n\t]+\\)" 1 font-lock-reference-face t) ; 1
    '("^[^#\n]*[^#\\\n]\\(![^~= \n\t]+\\).*![^~= \n\t]+"
@@ -227,7 +229,7 @@ insert a tab.")
   "Abbrev table used while in csh mode.")
 (define-abbrev-table 'csh-mode-abbrev-table ())
 
-(defvar csh-mode-map nil 
+(defvar csh-mode-map nil
   "Keymap used in csh mode")
 (if csh-mode-map
     ()
@@ -266,7 +268,7 @@ insert a tab.")
   (modify-syntax-entry ?\n "> 1" csh-mode-syntax-table) ; # -word constituent
 
   ;;   - whitespace, first character of 2-char comment sequence
-  (modify-syntax-entry ?   "  1" csh-mode-syntax-table) ; 
+  (modify-syntax-entry ?   "  1" csh-mode-syntax-table) ;
 
   ;; \t - whitespace, first character of 2-char comment sequence
   (modify-syntax-entry ?\t "  1" csh-mode-syntax-table) ; # -word constituent
@@ -286,16 +288,16 @@ Top line is 1."
      (if (= (current-column) 0) 1 0))
   )
 
-(defun csh-get-compound-level 
+(defun csh-get-compound-level
   (begin-re end-re anchor-point &optional balance-list)
-  "Determine how much to indent this structure. Return a list (level line) 
+  "Determine how much to indent this structure. Return a list (level line)
 of the matching compound command or nil if no match found."
-  (let* 
+  (let*
       (;; Locate the next compound begin keyword bounded by point-min
        (match-point (if (re-search-backward begin-re (point-min) t)
 			(match-beginning 0) 0))
        (nest-column (if (zerop match-point)
-			1 
+			1
 		      (progn
 			(goto-char match-point)
 			(current-indentation))))
@@ -359,9 +361,9 @@ current line should nest."
   )
 
 (defun csh-get-nester-column (nest-line)
-  "Return the column to indent to with respect to nest-line taking 
+  "Return the column to indent to with respect to nest-line taking
 into consideration keywords and other nesting constructs."
-  (save-excursion 
+  (save-excursion
     (let ((fence-post)
 	  (case-fold-search)
 	  (start-line (csh-current-line)))
@@ -380,10 +382,10 @@ into consideration keywords and other nesting constructs."
 		       ((re-search-forward csh-case-item-re fence-post t)
 			;; If this is another case right under a previous case
 			;; without intervening code, stay at the same
-			;; indentation. 
+			;; indentation.
 			(goto-char (match-beginning 0))
 			(current-indentation))
-		       
+
 		       (t
 			;; Else, this is a new case.  Outdent.
 			(- (current-indentation) csh-case-item-offset))
@@ -414,7 +416,7 @@ into consideration keywords and other nesting constructs."
 		       ;; Else, indent after whitespace after first word.
 		       (re-search-forward "[^ \t]+[ \t]+" fence-post t)))
 		   (current-column))
-		  
+
 		  ;; In order to locate the column of the keyword,
 		  ;; which might be embedded within a case-item,
 		  ;; it is necessary to use re-search-forward.
@@ -428,17 +430,17 @@ into consideration keywords and other nesting constructs."
 			(if (null csh-indent)
 			    2 csh-indent)
 			)))
-		  
-		  ((re-search-forward csh-case-default-re fence-post t)  
+
+		  ((re-search-forward csh-case-default-re fence-post t)
 		   (if (null csh-indent)
-		       (progn 
+		       (progn
 			 (goto-char (match-end 1))
 			 (+ (current-indentation) 1))
 		     (progn
 		       (goto-char (match-beginning 1))
 		       (+ (current-indentation) csh-indent))
 		     ))
-		  
+
 		  ;;
 		  ;; Now detect first statement under a case item
 		  ((looking-at csh-case-item-re)
@@ -448,13 +450,13 @@ into consideration keywords and other nesting constructs."
 			 (goto-char (match-end 1))
 			 (+ (current-column) 1))
 		     (+ (current-indentation) csh-case-indent)))
-		  
+
 		  ;;
 		  ;; If this is the first statement under a control-flow
-		  ;; label, indent one level. 
+		  ;; label, indent one level.
 		  ((csh-looking-at-label)
 		   (+ (current-indentation) csh-indent))
-		  
+
 		  ;; This is hosed when using current-column
 		  ;; and there is a multi-command expression as the
 		  ;; nester.
@@ -538,7 +540,7 @@ to the syntax/context"
   (save-excursion
     (let (csh-match-and-tell
 	  (endmark (copy-marker end)))
-      
+
       (goto-char start)
       (beginning-of-line)
       (setq start (point))
@@ -573,7 +575,7 @@ current line"
 indentation to use for this line otherwise."
   (interactive)
   (let* ((case-fold-search)
-	 (nest-list 
+	 (nest-list
 	  (save-excursion
 	    (csh-get-compound-level begin-re end-re (point))
 	    ))
@@ -638,7 +640,7 @@ csh-indent
     Default value is 4.
 csh-case-indent
     Additional indentation for statements under case items.
-    Default value is nil which will align the statements one position 
+    Default value is nil which will align the statements one position
     past the \")\" of the pattern.
 csh-case-item-offset
     Additional indentation for case items within a case statement.
@@ -705,7 +707,7 @@ Style Guide.
      foobar) foo
            bar;;
     endsw
-    
+
 
 Installation:
   Put csh-mode.el in some directory in your load-path.
@@ -746,7 +748,7 @@ Installation:
   (setq comment-start-skip "#+ *")
   ;;
   ;; config font-lock mode
-  (make-local-variable 'font-lock-keywords) 
+  (make-local-variable 'font-lock-keywords)
   (setq font-lock-keywords csh-font-lock-keywords)
   ;;
   ;; Let the user customize
@@ -781,7 +783,7 @@ Installation:
                       (forward-char 1))
                     (point))))
          (pattern (buffer-substring beg end))
-	 (predicate 
+	 (predicate
 	  ;;
 	  ;; ` or $( mark a function
 	  ;;
@@ -845,7 +847,7 @@ Installation:
 	     (message string))))))
 
 ;;
-;; init the list and pickup all 
+;; init the list and pickup all
 ;;
 (defun csh-completion-init-and-pickup ()
   (interactive)
@@ -882,7 +884,7 @@ Installation:
 
 (defun csh-pickup-completion (regexp type match pmin pmax)
   "Pickup completion in region and addit to the list, if not already
-there." 
+there."
   (let ((i 0) kw obj)
     (save-excursion
       (goto-char pmin)
