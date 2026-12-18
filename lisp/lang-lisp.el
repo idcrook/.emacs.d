@@ -19,13 +19,13 @@
 ;; - postmodern - postgres
 ;; - etc.
 
-;;; SLIME
-(use-package slime
-  :init
-  (setq slime-contribs '(slime-fancy slime-quicklisp slime-asdf))
-  :config
-  (setq inferior-lisp-program "sbcl")
-)
+;; ;;; SLIME
+;; (use-package slime
+;;   :init
+;;   (setq slime-contribs '(slime-fancy slime-quicklisp slime-asdf))
+;;   :config
+;;   (setq inferior-lisp-program "sbcl")
+;; )
 
 (provide 'lang-lisp)
 
